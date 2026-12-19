@@ -10,7 +10,7 @@ end
 obj {
 	nam = '$link';
 	act = function(s, w)
-		if instead.clipboard() ~= w then
+		if instead.open_url or instead.clipboard() ~= w then
 			std.p ('{@link ', w, '|', w, '}')
 		else
 			std.p(fmt.u (w) ..' [в буфере обмена]')
@@ -21,6 +21,10 @@ obj {
 obj {
 	nam = '@link';
 	act = function(s, w)
-		instead.clipboard(w)
+		if instead.open_url then
+			instead.open_url(w)
+		else
+			instead.clipboard(w)
+		end
 	end;
 }
