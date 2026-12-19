@@ -314,10 +314,17 @@ room {
 		s.__flt = instead.mouse_filter(0)
 		s.__oldquotes = fmt.quotes
 		fmt.quotes = false
+		if instead.text_input then
+			s.__input_mode = instead.text_input()
+			instead.text_input(true)
+		end
 	end;
 	exit = function(s)
 		instead.mouse_filter(s.__flt)
 		fmt.quotes = s.__oldquotes
+		if instead.text_input then
+			instead.text_input(s.__input_mode or false)
+		end
 	end;
 	onkey = function(s, press, key)
 		if not use_text_event() then
@@ -406,6 +413,9 @@ std.mod_start(function(load)
 				end
 			return f(s, text, ...)
 		end))
+		if instead.text_input and std.here().keyboard_type then
+			instead.text_input(true)
+		end
 	end
 end)
 
